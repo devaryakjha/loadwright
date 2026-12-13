@@ -11,9 +11,23 @@ Loadwright turns readable YAML specs into portable JMeter `.jmx` test plans, run
 
 It is not a new load-testing engine. It is a small automation layer that keeps JMeter compatibility while making common API load-test workflows easier to review, run, and ship.
 
+## From OpenAPI to JMeter
+
+With the [CLI installed](#install) and an `openapi.yaml` in the current
+directory, start with a draft you can review before running any requests.
+
+```bash
+loadwright import openapi openapi.yaml -o loadwright.yaml
+loadwright validate loadwright.yaml
+loadwright compile loadwright.yaml -o smoke.jmx
+```
+
+Open `smoke.jmx` in JMeter. To change which requests run, edit
+`loadwright.yaml` and compile it again. These steps work without Docker.
+
 ## Project Status
 
-Loadwright is at `v0.2.0`. It is usable for HTTP API, WebSocket API, and CI smoke/performance checks, but the public API and YAML spec may still evolve before `v1.0.0`.
+Loadwright is at `v0.2.1`. It is usable for HTTP API, WebSocket API, and CI smoke/performance checks, but the public API and YAML spec may still evolve before `v1.0.0`.
 
 The current development scope is intentionally focused: HTTP requests, WebSocket requests, JSON/text/urlencoded/multipart bodies, Dockerized JMeter execution, OpenAPI/Postman/HAR bootstrapping, CSV data, thresholds, and reports. Automated plugin management, distributed runners, and AI-assisted workflows are planned later.
 
@@ -32,14 +46,14 @@ Use Loadwright when you want:
 - HAR-to-spec bootstrapping from browser/API traffic captures
 - future optional AI assistance without depending on AI for normal runs
 
-Current `v0.2.0` scope: API load tests (HTTP and WebSocket). See [docs/limitations.md](docs/limitations.md) for known limits.
+Current `v0.2.1` scope: API load tests (HTTP and WebSocket). See [docs/limitations.md](docs/limitations.md) for known limits.
 
 ## Install
 
 Install the latest release binary from [GitHub Releases](https://github.com/devaryakjha/loadwright/releases), or use Go:
 
 ```bash
-go install github.com/devaryakjha/loadwright/cmd/loadwright@v0.2.0
+go install github.com/devaryakjha/loadwright/cmd/loadwright@v0.2.1
 ```
 
 From a source checkout:
